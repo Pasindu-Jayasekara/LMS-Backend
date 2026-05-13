@@ -5,7 +5,7 @@ const authController = require('../controllers/authController');
 // Define the POST route for login
 router.post('/login', authController.login);
 
-// Add this line below the login route
+// Define the POST route for Register
 router.post('/register', authController.register);
 
 module.exports = router;

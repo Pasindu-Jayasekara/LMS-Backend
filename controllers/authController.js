@@ -2,6 +2,7 @@ const db = require('../config/db');
 const bcrypt = require('bcryptjs');
 
 // Helper function to generate Custom IDs (e.g., ST001, T005)
+
 const generateCustomId = async (role) => {
     let tableName = '';
     let prefix = '';
@@ -44,7 +45,7 @@ exports.register = async (req, res) => {
         const newId = await generateCustomId(role);
         
         // --- SECURITY STEP: HASH THE PASSWORD ---
-        // 10 is the "salt rounds" (cost factor)
+        
         const hashedPassword = await bcrypt.hash(password, 10); 
 
         let query = '';
@@ -77,6 +78,7 @@ exports.register = async (req, res) => {
 exports.login = async (req, res) => {
     const { email, password, role } = req.body;
 
+    //Backend Validation before running database query
     if (!email || !password || !role) {
         return res.status(400).json({ message: 'Please provide email, password, and role' });
     }
@@ -95,26 +97,36 @@ exports.login = async (req, res) => {
         }
 
         const user = rows[0];
+        let isMatch = false;
 
-        // --- SECURITY STEP: COMPARE HASHES ---
-        // We cannot use (password === user.password) anymore because user.password is scrambled.
-        const isMatch = await bcrypt.compare(password, user.password);
+        // --- SMART PASSWORD CHECK ---
+        
+        if (user.password.startsWith('$2a$') || user.password.startsWith('$2b$')) {   // bcrypt hashes always start with $2a$, $2b$, or $2y$
+            
+            // Compare hashed password
+            isMatch = await bcrypt.compare(password, user.password);
+
+        } else {
+            
+            // Compare plain text password (for your older database entries)
+            // .trim() is added just in case there are invisible spaces in MySQL
+
+            isMatch = (password.trim() === user.password.trim()); 
+        }
 
         if (!isMatch) {
             return res.status(401).json({ message: 'Invalid password' });
         }
 
+        // Return the exact ID based on the role
         res.json({
             message: 'Login successful',
-            user: {
-                id: user.student_id || user.teacher_id || user.admin_id,
-                name: user.name,
-                role: role
-            }
+            role: role,
+            userId: user.student_id || user.teacher_id || user.admin_id
         });
 
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: 'Server error' });
+        console.error("Login Error:", error);
+        res.status(500).json({ message: 'Server error during login' });
     }
 };
