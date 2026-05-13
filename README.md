@@ -1,6 +1,7 @@
 # GCBT LMS - Backend API
 
-This is the Node.js/Express backend for the GCBT Learning Management System. It serves as the core API, handling role-based authentication, database transactions, file uploads, and AI assistant integration.
+This is the Node.js/Express backend for the GCBT Learning Management System. 
+It serves as the core API, handling role-based authentication, database transactions, file uploads, and AI assistant integration.
 
 ## 🚀 Tech Stack
 * **Runtime:** Node.js
@@ -26,7 +27,8 @@ cd lms-backend
 npm install
 
 3. Environment Variables:
-Create a .env file in the root of the backend directory and add the following keys. (Note: Replace the placeholder values with your actual local configuration).
+Create a .env file in the root of the backend directory and add the following keys.
+(Note: Replace the placeholder values with your actual local configuration).
       PORT=5000
       DB_HOST=localhost
       DB_USER=root
@@ -36,7 +38,8 @@ Create a .env file in the root of the backend directory and add the following ke
       GEMINI_API_KEY=your_google_ai_studio_key
 
 4. Database Setup:
-Ensure your MySQL server is running. Create a database named lms_database and execute your SQL schema to generate the required tables: Student, Teacher, Course, StudentEnrollment, Assignment, Submission, Payment, and Message.
+Ensure your MySQL server is running. Create a database named lms_database and execute your SQL schema to
+generate the required tables: Student, Teacher, Course, StudentEnrollment, Assignment, Submission, Payment, and Message.
 
 5. Start the Server:
 
@@ -49,9 +52,7 @@ node server.js
 The server will start on http://localhost:5000.
 
 📁 Folder Structure & Architecture
-This project utilizes a structured architecture to ensure scalability and separation of concerns.
 
-Plaintext
 /lms-backend
 │
 ├── /config             # Database connection setup (db.js)
@@ -71,6 +72,7 @@ Plaintext
 └── server.js           # Main application entry point
 
 🔌 Core Features & API Overview
+
 Authentication (/api/auth): Secure login and registration for Admins, Teachers, and Students using bcrypt password hashing and JWT role-based tokens.
 
 User Management (/api/admin/users): Full CRUD operations for managing system users, demonstrating strict MVC controller patterns.
